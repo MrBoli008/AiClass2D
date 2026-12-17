@@ -35,7 +35,14 @@ namespace LanternHollow
         // Nos bottles and spike strips that come down the road while driving.
         public const int NosPoints = 10;              // points for each Nos caught
         public const float FirstSpawnDelay = 1f;      // seconds after getting in before the first item
-        public const float SpawnX = 11f;              // items appear here, just off the right of the screen
+        public const float ScreenRightX = 8.89f;      // right edge of the camera view
+        public const float SpawnMargin = 2f;          // items spawn at least this far past the right edge
+
+        // Warning icons: from WarningScore points on, each item shows its icon at the right edge,
+        // in its lane, until it comes on screen. Items spawn far enough out to give WarningLeadTime.
+        public const int WarningScore = 200;
+        public const float WarningLeadTime = 0.8f;    // seconds the icon shows before its item appears
+        public const float WarningX = 8.45f;          // icon centre, just inside the right edge
         public const float DespawnX = -11f;           // items are removed here, just off the left
     }
 }

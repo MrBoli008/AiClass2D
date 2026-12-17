@@ -13,14 +13,29 @@ namespace LanternHollow
         }
 
         [SerializeField] private Kind kind;
+        [SerializeField] private Sprite warningIcon;   // shown at the screen edge before the item arrives
+
+        private const int WarningSortingOrder = 20;    // in front of everything on the road
 
         private GameSession session;
         private RoadSpawner spawner;
+        private SpriteRenderer spriteRenderer;
+        private GameObject warning;
 
-        public void Init(GameSession gameSession, RoadSpawner roadSpawner)
+        public void Init(GameSession gameSession, RoadSpawner roadSpawner, bool showWarning)
         {
             session = gameSession;
             spawner = roadSpawner;
+            spriteRenderer = GetComponent<SpriteRenderer>();
+
+            if (showWarning && warningIcon != null)
+            {
+                warning = new GameObject(kind + "Warning");
+                warning.transform.position = new Vector3(Tuning.WarningX, transform.position.y, 0f);
+                SpriteRenderer icon = warning.AddComponent<SpriteRenderer>();
+                icon.sprite = warningIcon;
+                icon.sortingOrder = WarningSortingOrder;
+            }
         }
 
         private void Update()
@@ -30,9 +45,23 @@ namespace LanternHollow
             position.x -= speed * Time.deltaTime;
             transform.position = position;
 
+            // The icon goes away as soon as the item itself starts to show on screen.
+            if (warning != null && spriteRenderer.bounds.min.x < Tuning.ScreenRightX)
+            {
+                Destroy(warning);
+            }
+
             if (position.x < Tuning.DespawnX)
             {
                 Destroy(gameObject);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (warning != null)
+            {
+                Destroy(warning);
             }
         }
 

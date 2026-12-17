@@ -44,9 +44,13 @@ namespace LanternHollow
             bool farLane = Random.value < 0.5f;
             float y = farLane ? Tuning.CarLaneLeftY : Tuning.CarLaneRightY;
 
-            RoadItem item = Instantiate(prefab, new Vector3(Tuning.SpawnX, y, 0f), Quaternion.identity, transform);
+            // Far enough out that the item stays off screen for WarningLeadTime at the current speed.
+            float spawnX = Tuning.ScreenRightX + Tuning.SpawnMargin + ScrollSpeed * Tuning.WarningLeadTime;
+            bool showWarning = session.Score >= Tuning.WarningScore;
+
+            RoadItem item = Instantiate(prefab, new Vector3(spawnX, y, 0f), Quaternion.identity, transform);
             item.GetComponent<SpriteRenderer>().sortingOrder = farLane ? FarLaneSortingOrder : NearLaneSortingOrder;
-            item.Init(session, this);
+            item.Init(session, this, showWarning);
         }
     }
 }

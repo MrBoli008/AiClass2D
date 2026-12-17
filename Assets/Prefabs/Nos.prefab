@@ -153,3 +153,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LanternHollow::LanternHollow.RoadItem
   kind: 0
+  warningIcon: {fileID: 991136787, guid: 0de84a293565e5747b439074926a0285, type: 3}
