@@ -78,6 +78,12 @@ namespace LanternHollow
 
         private void Update()
         {
+            // While paused, ignore the keys so nothing is queued for later.
+            if (Time.timeScale == 0f)
+            {
+                return;
+            }
+
             if (jumpAction.WasPressedThisFrame())
             {
                 jumpQueued = true;

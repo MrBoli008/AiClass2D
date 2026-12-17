@@ -14,6 +14,7 @@ namespace LanternHollow
 
         [SerializeField] private Kind kind;
         [SerializeField] private Sprite warningIcon;   // shown at the screen edge before the item arrives
+        [SerializeField] private ScorePopup popupPrefab; // Nos only: the "+10" shown above the car
 
         private const int WarningSortingOrder = 20;    // in front of everything on the road
 
@@ -67,7 +68,8 @@ namespace LanternHollow
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (session == null || other.GetComponentInParent<CarController>() == null)
+            CarController car = other.GetComponentInParent<CarController>();
+            if (session == null || car == null)
             {
                 return;
             }
@@ -75,6 +77,11 @@ namespace LanternHollow
             if (kind == Kind.Nos)
             {
                 session.AddPoints(Tuning.NosPoints);
+                if (popupPrefab != null)
+                {
+                    Vector3 above = car.transform.position + Vector3.up * Tuning.PopupHeight;
+                    Instantiate(popupPrefab, above, Quaternion.identity).Show(Tuning.NosPoints);
+                }
                 Destroy(gameObject);
             }
             else

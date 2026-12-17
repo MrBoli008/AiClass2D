@@ -42,7 +42,7 @@ namespace LanternHollow
             over = true;
             Time.timeScale = 0f;
             BestScore.Submit(score);
-            finalScoreText.text = "Score: " + score;
+            finalScoreText.text = "SCORE: " + score;
             gameOverPanel.SetActive(true);
         }
 
@@ -72,7 +72,7 @@ namespace LanternHollow
 
         private void RefreshScore()
         {
-            scoreText.text = "Score: " + score;
+            scoreText.text = "SCORE: " + score;
         }
     }
 }

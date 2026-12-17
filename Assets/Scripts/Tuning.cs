@@ -44,6 +44,11 @@ namespace LanternHollow
         public const float WarningLeadTime = 0.8f;    // seconds the icon shows before its item appears
         public const float WarningX = 8.45f;          // icon centre, just inside the right edge
 
+        // "+10" popup above the car when a Nos is caught.
+        public const float PopupHeight = 1.3f;        // starts this far above the car's wheels
+        public const float PopupRiseDistance = 0.8f;  // units it floats up while fading
+        public const float PopupDuration = 0.8f;      // seconds from appearing to gone
+
         // Background music.
         public const float MusicDefaultVolume = 0.5f; // 0 = silent, 1 = full volume
         public const float DespawnX = -11f;           // items are removed here, just off the left

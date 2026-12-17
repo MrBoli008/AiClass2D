@@ -60,7 +60,7 @@ namespace LanternHollow
             optionsPanel.SetActive(false);
             if (bestScoreText != null)
             {
-                bestScoreText.text = "Best: " + BestScore.Get();
+                bestScoreText.text = "BEST: " + BestScore.Get();
             }
         }
     }

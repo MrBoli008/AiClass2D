@@ -48,6 +48,12 @@ namespace LanternHollow
                 return;
             }
 
+            // Paused or game over: ignore the keys so nothing is queued for later.
+            if (Time.timeScale == 0f)
+            {
+                return;
+            }
+
             if (leftLaneAction.WasPressedThisFrame())
             {
                 targetY = Tuning.CarLaneLeftY;
