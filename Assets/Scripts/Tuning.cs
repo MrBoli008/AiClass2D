@@ -40,9 +40,12 @@ namespace LanternHollow
 
         // Warning icons: from WarningScore points on, each item shows its icon at the right edge,
         // in its lane, until it comes on screen. Items spawn far enough out to give WarningLeadTime.
-        public const int WarningScore = 200;
+        public const int WarningScore = 100;
         public const float WarningLeadTime = 0.8f;    // seconds the icon shows before its item appears
         public const float WarningX = 8.45f;          // icon centre, just inside the right edge
+
+        // Background music.
+        public const float MusicDefaultVolume = 0.5f; // 0 = silent, 1 = full volume
         public const float DespawnX = -11f;           // items are removed here, just off the left
     }
 }
